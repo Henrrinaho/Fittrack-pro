@@ -7,6 +7,33 @@
 <style>
 :root{--bg:#0c0d0f;--panel:#17191d;--panel2:#202329;--line:#30343b;--red:#f12d3d;--muted:#9ba1ab;--white:#f7f7f8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0c0d0fee;backdrop-filter:blur(14px);z-index:4}.brand{font-weight:900;letter-spacing:1.4px;font-size:19px}.brand span{color:var(--red)}.date{color:var(--muted);font-size:12px}.wrap{max-width:760px;margin:auto;padding:8px 16px 26px}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero{padding:20px;border-radius:20px;background:linear-gradient(135deg,#24272d,#151619);border:1px solid var(--line);margin:8px 0 18px}.hero h1{font-size:27px;margin:8px 0}.hero p{color:var(--muted);margin:0 0 16px}.btn{background:var(--red);border:0;color:white;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:6px}.section-title{font-size:18px;margin:22px 0 12px}.muted{color:var(--muted)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.exercise{padding:12px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise b{display:block}.exercise small{color:var(--muted)}input,select,textarea{width:100%;background:#101215;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;margin:6px 0 12px}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#141518f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}.tabs button{border:0;background:none;color:#8f959f;font-size:10px;font-weight:700;padding:6px 8px}.tabs button.active{color:var(--red)}.tabs span{display:block;font-size:19px;margin-bottom:3px}.page{display:none}.page.active{display:block}.pill{background:#32191e;color:#ff7881;border-radius:30px;padding:5px 9px;font-size:11px}.progressbar{height:8px;background:#30343b;border-radius:10px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--red);width:0}.empty{color:var(--muted);text-align:center;padding:22px 10px}.tiny{font-size:11px;color:var(--muted)}.timer{font-size:38px;font-weight:900;text-align:center;margin:12px}
+
+/* Clean, compact layout and native disclosure sections */
+:root{--panel:#15171b;--panel2:#1d2025;--line:#292d34;--red:#ed2939}
+.wrap{max-width:700px;padding:10px 14px 28px}
+.card,.stat{border-radius:14px;padding:14px}
+.card{margin-bottom:10px}
+.section-title{margin:18px 0 10px}
+h1{letter-spacing:-.5px}
+h3{font-size:16px;margin:4px 0 10px}
+h4{font-size:14px;margin:14px 0 8px}
+p{line-height:1.45}
+input,select,textarea{border-radius:9px;min-height:44px}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;background-color:#101215;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23aeb4be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+button{transition:filter .15s ease,transform .15s ease}
+button:active{transform:scale(.98)}
+.btn{border-radius:10px}
+.card-accordion{margin:0}
+.card-accordion>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:750;min-height:30px}
+.card-accordion>summary::-webkit-details-marker{display:none}
+.card-accordion>summary:after{content:'+';color:var(--red);font-size:21px;line-height:1;font-weight:500}
+.card-accordion[open]>summary:after{content:'−'}
+.card-accordion[open]>summary{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.card-accordion .accordion-content>*:last-child{margin-bottom:0}
+.card-accordion .accordion-content .card{margin:8px 0}
+.tabs{backdrop-filter:blur(16px);padding-top:8px}
+.tabs button{min-width:52px}
+@media(min-width:700px){.wrap{padding-left:20px;padding-right:20px}.grid{gap:12px}}
 </style></head>
 <body>
 <header><div class="brand">FITTRACK <span>PRO</span></div><div class="date" id="today"></div></header>
@@ -621,6 +648,37 @@ function stopScanner(){
 }
 async function readNutritionLabel(){const file=document.getElementById('labelPhoto').files[0],status=document.getElementById('labelStatus'),btn=document.getElementById('readLabelBtn');if(!file){status.textContent='Take or choose a clear photo of the Nutrition Facts label first.';return;}btn.disabled=true;status.textContent='Loading text reader…';try{const T=await loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','Tesseract');status.textContent='Reading label text… This may take a little while the first time.';const result=await T.recognize(file,'eng');const raw=result.data.text;const flat=raw.replace(/\r/g,'\n');function valueAfter(label,unit){const re=new RegExp(label+'[^0-9]{0,35}([0-9]+(?:\\.[0-9]+)?)\\s*'+unit,'i');const m=flat.match(re);return m?m[1]:'';}let calories='';const cm=flat.match(/calories?[^0-9]{0,25}([0-9]{1,4})/i);if(cm)calories=cm[1];const protein=valueAfter('protein','g'),carbs=valueAfter('total carbohydrates?','g'),fat=valueAfter('total fat','g');if(calories)document.getElementById('foodCal').value=calories;if(protein)document.getElementById('foodProtein').value=protein;if(carbs)document.getElementById('foodCarbs').value=carbs;if(fat)document.getElementById('foodFat').value=fat;const found=[calories&&'calories',protein&&'protein',carbs&&'carbs',fat&&'fat'].filter(Boolean);status.textContent=found.length?'Read '+found.join(', ')+'. Please compare each filled value with the package label; OCR can misread small print. '+(found.length<4?'Some fields were not recognized—enter those manually.':''):'Could not reliably read the nutrition numbers. Try a brighter, closer, straight-on photo or enter them manually.';}catch(e){status.textContent='Could not read the photo: '+(e&&e.message?e.message:'OCR unavailable')+'. You can still type the label values.';}finally{btn.disabled=false;}}
 
+
+function setupCleanAccordions(){
+ const targets=[
+  ['goalBasedPlan',true],['videoList',false],['techniqueGuide',false],['adaptiveWorkout',false],['lastWorkoutPerformance',false],
+  ['workoutTemplates',false],['exerciseSubstitutionResults',false],['weeklyPlanner',false],['mealPlanMeals',false],
+  ['nutritionIntelligence',false],['barcodeInput',false],['labelPhoto',false],['foodForm',false],['weeklyNutrition',false],
+  ['progressPhotoGallery',false],['workoutCalendarGrid',false],['weightHistory',false],['recompDashboard',true],
+  ['progressCharts',false],['strengthProgress',false],['trainingInsights',false],['trainingHistory',false],
+  ['measurementForm',false],['measurementHistory',false],['weeklyProgressReview',true],['coachInsights',false]
+ ];
+ targets.forEach(([id,open])=>{
+  const node=document.getElementById(id);if(!node)return;
+  const card=node.closest('.card');if(!card||card.querySelector(':scope > details.card-accordion'))return;
+  let heading=node.closest('h3,h4');
+  if(!heading)heading=card.querySelector(':scope > h3,:scope > h4,:scope > .row h3,:scope > .row h4');
+  if(!heading)return;
+  const header=heading.parentElement&&heading.parentElement.classList.contains('row')?heading.parentElement:heading;
+  const title=heading.textContent.trim();
+  const pill=header.querySelector('.pill');
+  const label=title+(pill?' · '+pill.textContent.trim():'');
+  const details=document.createElement('details');details.className='card-accordion';details.open=!!open;
+  const summary=document.createElement('summary');summary.textContent=label;
+  const content=document.createElement('div');content.className='accordion-content';
+  const children=Array.from(card.childNodes);
+  children.forEach(child=>{if(child!==header)content.appendChild(child);});
+  header.remove();
+  details.append(summary,content);card.appendChild(details);
+ });
+}
+
+setupCleanAccordions();
 syncWorkoutDayOptions();document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});document.getElementById('workoutCount').textContent=store.get('workouts').length;renderWorkout();renderSets();renderFood();renderMealPlan();renderWeeklyPlanner();renderProgress();renderWeeklyProgressReview();drawTimer();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 </script></body></html>
