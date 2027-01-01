@@ -671,9 +671,11 @@ function setupCleanAccordions(){
   const details=document.createElement('details');details.className='card-accordion';details.open=!!open;
   const summary=document.createElement('summary');summary.textContent=label;
   const content=document.createElement('div');content.className='accordion-content';
+  const preserveHeader=header!==heading&&header.querySelector('button,a');
+  if(preserveHeader){heading.remove();content.appendChild(header);}
   const children=Array.from(card.childNodes);
   children.forEach(child=>{if(child!==header)content.appendChild(child);});
-  header.remove();
+  if(!preserveHeader)header.remove();
   details.append(summary,content);card.appendChild(details);
  });
 }
