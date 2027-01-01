@@ -165,7 +165,7 @@ function renderAdaptivePlanner(){
   let status='Build baseline';
   if(latest&&previous){
    const w=Number(latest.weight)||0,pw=Number(previous.weight)||0,reps=Number(latest.reps)||0,prevReps=Number(previous.reps)||0;
-   const top=(range.match(/(\\d+)\\s*$/)||[])[1];
+   const top=(range.match(/(\d+)\s*$/)||[])[1];
    if(top&&reps>=Number(top)&&w>=pw){message='You reached the top of the rep range in your latest logged set. If all working sets felt solid, consider a small 2.5–5 lb increase next time.';status='Potential progression';}
    else if(w>pw&&reps<prevReps){message='You recently increased load and reps dipped. Keep this weight until you can complete the target range with controlled form.';status='Consolidate';}
    else if(w===pw&&reps<prevReps){message='Reps were lower than your previous logged set at the same weight. Repeat the load, check recovery and aim to match or improve reps.';status='Repeat and recover';}
